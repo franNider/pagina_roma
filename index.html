@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roma Futbol 5 | Complejo deportivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-futbol"></i> Roma Futbol 5</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#canchas">Canchas</a></li>
+                <li><a href="#turnos">Turnos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in">
+            <h1>Roma Futbol 5</h1>
+            <p>Canchas de primera, ambiente único y todo listo para que empiece el partido</p>
+            <br>
+            <a href="https://wa.me/5492317475309?text=Hola,%20quiero%20reservar%20una%20cancha" target="_blank" class="btn btn-primary">
+                <i class="fa-brands fa-whatsapp"></i> Reservá por WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <section id="canchas" class="section">
+        <div class="container fade-in">
+            <h2 class="section-title">Nuestro Complejo</h2>
+            <p class="text-center" style="margin-bottom: 2rem;">Viví el fútbol como se merece: canchas de primer nivel, césped sintético impecable, un salón cómodo y excelente iluminación para jugar con amigos a cualquier hora.</p>
+        
+            <div class="grid-gallery">
+                <div class="card">
+                    <img src="images/roma.jpeg" alt="Instalaciones 1">
+                </div>
+                <div class="card">
+                    <img src="images/romaCancha1.jpeg" alt="Instalaciones 2">
+                </div>
+                <div class="card">
+                    <img src="images/romaCancha2.jpeg" alt="Instalaciones 3">
+                </div>
+                <div class="card">
+                    <img src="images/romaCancha3.jpeg" alt="Instalaciones 4">
+                </div>
+                <div class="card">
+                    <img src="images/romaCancha4.jpeg" alt="Instalaciones 5">
+                </div>
+                <div class="card">
+                    <img src="images/romaCancha5.jpeg" alt="Instalaciones 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="section bg-light">
+        <div class="container fade-in">
+            <h2 class="section-title">Servicios y Eventos</h2>
+            <div class="grid-services">
+                <div class="service-card">
+                    <i class="fa-solid fa-clock service-icon"></i>
+                    <h3>Alquiler por Hora</h3>
+                    <p>Mandale a tus amigos y reservá tu turno para fubtol 5 o hockey.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-cake-candles service-icon"></i>
+                    <h3>Cumpleaños</h3>
+                    <p>Festejá tu cumple a puro fútbol. Incluye salón, parrilla y canchas de primera.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="turnos" class="section">
+    <div class="container fade-in">
+        <h2 class="section-title">Disponibilidad (Próximos 7 días)</h2>
+        <p class="text-center" style="margin-bottom: 2rem;">Seleccioná un día para ver los horarios y turnos disponibles.</p>
+        
+        <div class="turnos-container">
+            <div class="turnos-tabs" id="days-tabs"></div>
+
+            <div class="turnos-slots" id="slots-container">
+                <div class="loader" style="text-align: center; padding: 2rem;">Cargando turnos desde el sistema...</div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-2">
+            <a href="https://wa.me/5492317475309?text=Hola,%20vi%20un%20turno%20libre%20y%20quiero%20reservar" target="_blank" class="btn btn-primary">
+                <i class="fa-brands fa-whatsapp"></i> Confirmar Reserva
+            </a>
+        </div>
+    </div>
+    </section>
+
+    <section id="contacto" class="section bg-dark text-white">
+        <div class="container fade-in">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Encontranos</h2>
+                    <p><i class="fa-solid fa-location-dot"></i> Laprida 1870 entre Antonio Aita y Lagos , 9 de Julio, Buenos Aires</p>
+                    <p><i class="fa-solid fa-phone"></i> 2317475309</p>
+                    <div class="social-links mt-2">
+                        <a href="https://www.instagram.com/roma_futbol5" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> Seguinos en Instagram</a>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4529.636725842838!2d-60.905488450151715!3d-35.43784536425801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bf0d7404619bc1%3A0xcd118e7a4e7e31c6!2sROMA%20F%C3%9ATBOL%205!5e0!3m2!1ses!2sar!4v1776025078998!5m2!1ses!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p>© 2026 Roma Futbol 5. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

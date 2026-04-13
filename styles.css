@@ -1,0 +1,215 @@
+/* --- Variables & Theming --- */
+:root {
+    --primary-color: #2ECC71; 
+    --primary-dark: #27AE60;
+    --dark-bg: #1A1A1A;
+    --light-bg: #F8F9FA;
+    --text-dark: #333333;
+    --text-light: #FFFFFF;
+    --available: #2ECC71;
+    --booked: #E74C3C;
+    --fixed: #2980B9;
+    --transition: all 0.3s ease;
+}
+
+/* --- Resets --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Roboto', sans-serif; color: var(--text-dark); line-height: 1.6; background-color: var(--light-bg); }
+h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.text-center { text-align: center; }
+.mt-2 { margin-top: 2rem; }
+
+/* --- Navbar Refinada con Animación --- */
+.navbar {
+    position: sticky; 
+    top: 0; 
+    background: var(--dark-bg); 
+    color: var(--text-light); 
+    z-index: 1000; 
+    padding: 1.2rem 0; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.nav-container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 40px; 
+}
+
+.logo { 
+    font-size: 1.6rem; 
+    font-weight: 900; 
+}
+.nav-logo { height: 40px; width: auto; object-fit: contain; }
+.nav-links { display: flex; gap: 2rem; }
+
+.nav-links a { 
+    font-weight: 500; 
+    color: var(--text-light); 
+    transition: var(--transition); 
+    position: relative;
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--primary-color); }
+.nav-links a:hover::after { width: 100%; }
+
+.hamburger { display: none; background: none; border: none; color: var(--text-light); font-size: 1.5rem; cursor: pointer; }
+
+/* --- Hero Section --- */
+#hero {
+    height: 75vh;
+    background-image: url('images/fondoCancha2.jpg'); 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+    background-color: #333; 
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-light);
+}
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); }
+.hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 20px; }
+
+/* Animación del Título y Botón al cargar la web */
+.hero-content h1 { 
+    font-size: clamp(2.5rem, 5vw, 4rem); 
+    font-weight: 900; 
+    margin-bottom: 1rem; 
+    text-transform: uppercase; 
+    animation: slideUpFade 1s ease-out forwards;
+}
+.hero-content .btn {
+    opacity: 0; 
+    animation: slideUpFade 1s ease-out 0.4s forwards;
+}
+
+/* --- Buttons --- */
+.btn { display: inline-block; padding: 12px 24px; border-radius: 5px; font-weight: 700; cursor: pointer; transition: all 0.4s ease; border: none; }
+.btn-primary { background: var(--primary-color); color: var(--dark-bg); }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-4px); box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4); }
+
+/* --- Sections Generic --- */
+.section { padding: 5rem 0; overflow: hidden; }
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; text-transform: uppercase; position: relative; }
+.section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--primary-color); margin: 10px auto 0; transition: width 0.5s ease; }
+.section:hover .section-title::after { width: 100px; } 
+
+/* --- Galería "Nuestro Complejo" --- */
+.grid-gallery { display: grid; gap: 1.5rem; grid-template-columns: repeat(3, 1fr); }
+.card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.card img { width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.card:hover img { transform: scale(1.08); }
+
+/* --- Servicios --- */
+.grid-services { display: grid; gap: 2rem; grid-template-columns: repeat(2, 1fr); }
+.service-card { background: #fff; padding: 2.5rem 1.5rem; border-radius: 8px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-bottom: 4px solid transparent; transition: all 0.4s ease; }
+.service-card:hover { border-color: var(--primary-color); transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.service-icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem; transition: transform 0.3s ease; }
+.service-card:hover .service-icon { transform: scale(1.15) rotate(5deg); }
+
+/* --- Turnos --- */
+.turnos-container { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.turnos-tabs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; border-bottom: 1px solid #eee; }
+.turnos-tabs button { padding: 8px 18px; border: 1px solid #ddd; background: #f8f9fa; border-radius: 20px; cursor: pointer; font-weight: 700; transition: var(--transition); }
+.turnos-tabs button:hover:not(.active) { background: #e9ecef; transform: translateY(-2px); }
+.turnos-tabs button.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+.turnos-grid { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 5px; }
+.grid-header { background: var(--dark-bg); color: white; padding: 8px; text-align: center; font-size: 0.8rem; border-radius: 3px; }
+.grid-time { background: #eee; padding: 8px; text-align: center; font-weight: bold; border-radius: 3px; transition: background 0.3s; }
+.turnos-grid:hover .grid-time { background: #e2e2e2; }
+.slot { padding: 8px; text-align: center; border-radius: 3px; font-weight: bold; font-size: 0.8rem; color: white; transition: filter 0.3s ease; }
+.slot:hover { filter: brightness(0.9); }
+.slot.disponible { background: var(--available); }
+.slot.ocupado { background: var(--booked); }
+.slot.fijo { background: var(--fixed); }
+
+/* --- Sección Contacto --- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 2rem 0; }
+.contact-info { animation: fadeInText 1.5s ease-out; }
+
+.contact-info p { margin-bottom: 1rem; font-size: 1.1rem; transition: transform 0.3s ease; }
+.contact-info p:hover { transform: translateX(5px); }
+.contact-info i { color: var(--primary-color); margin-right: 10px; }
+
+.social-links a { 
+    font-size: 1.8rem; display: inline-block; 
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); 
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;       
+    margin-right: 15px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+.social-links a:hover { transform: translateY(-5px) scale(1.15); filter: brightness(1.2); }
+
+.map-container { 
+    width: 100%; max-width: 450px; height: 250px; margin: 0 auto; border-radius: 10px; overflow: hidden; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); transition: transform 0.4s ease;
+}
+.map-container:hover { transform: scale(1.02); }
+.map-container iframe { width: 100%; height: 100%; border: none; }
+
+/* --- Footer --- */
+footer { background: #111; color: #aaa; padding: 2rem 0; text-align: center; }
+
+/* --- Fondos Alternados de Secciones --- */
+.bg-light { background-color: #f1f1f1 !important; }
+.bg-white { background-color: #ffffff !important; }
+.bg-dark { background-color: var(--dark-bg) !important; color: var(--text-light); }
+.bg-dark .section-title { color: var(--text-light); }
+.bg-dark .contact-info p, .bg-dark .contact-info h3 { color: var(--text-light); }
+
+/* --- Animaciones Generales --- */
+
+/* Animación del Hero */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animación del texto de contacto */
+@keyframes fadeInText {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Animaciones de scroll */
+.fade-in { 
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
+}
+.fade-in.visible { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+/* --- Media Queries --- */
+@media (max-width: 992px) {
+    .grid-gallery, .grid-services, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .nav-links { position: absolute; top: 100%; left: -100%; width: 100%; background: var(--dark-bg); flex-direction: column; text-align: center; transition: 0.4s ease-in-out; padding: 1rem 0; opacity: 0; pointer-events: none; }
+    .nav-links.active { left: 0; opacity: 1; pointer-events: auto; }
+    .hamburger { display: block; }
+    .grid-gallery, .grid-services, .contact-grid { grid-template-columns: 1fr; }
+    .contact-grid { text-align: center; }
+    .map-container { max-width: 100%; height: 200px; }
+}
